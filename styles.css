@@ -858,3 +858,11 @@ h3 {
   flex-direction: column;
   gap: 5px;
 }
+
+.work-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.work-table tbody tr:hover {
+  background: var(--primary-light);
+}

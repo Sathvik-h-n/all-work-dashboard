@@ -493,7 +493,7 @@ function updateDashboard() {
     elements.rows.innerHTML = "";
   }
 
-  renderAttention(filteredItems);
+  renderAttention(getDisplayItems());
 }
 
 /* ==========================================
