@@ -1,58 +1,228 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <title>All Work | Studio Workspace</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <div class="app-layout">
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">W</div>
+        <span>workspace<span class="brand-dot">.</span></span>
+      </div>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+      <div class="workspace-label">WORKSPACE</div>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span>▦</span> All work
+          <span class="nav-count" id="sidebar-count">50</span>
+        </a>
+        <a href="#" class="nav-item"><span>◷</span> My tasks</a>
+        <a href="#" class="nav-item"><span>▤</span> Projects</a>
+        <a href="#" class="nav-item"><span>◫</span> Calendar</a>
+      </nav>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+      <div class="workspace-label clients-label">CLIENTS</div>
+      <div id="client-links" class="client-links"></div>
+
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">S</div>
+        <div class="profile-info">
+          <strong>Studio Admin</strong>
+          <span>Workspace member</span>
+        </div>
+        <button class="icon-button" aria-label="Settings">⚙</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Production</div>
+        <div class="topbar-actions">
+          <span class="today-label" id="today-label"></span>
+          <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">PRODUCTION OVERVIEW</div>
+            <h1>All work<span class="heading-dot">.</span></h1>
+            <p id="subtitle">Loading your workspace...</p>
+          </div>
+
+          <div class="heading-actions">
+            <button class="secondary-button" id="reset-filters">↻ Reset filters</button>
+          </div>
+        </div>
+
+        <!-- Summary cards -->
+        <section class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total work</span>
+              <span class="stat-icon neutral">▦</span>
+            </div>
+            <h2 id="total-count">--</h2>
+            <p>Across all clients</p>
+          </article>
+
+          <article class="stat-card urgent-card">
+            <div class="stat-top">
+              <span>Overdue</span>
+              <span class="stat-icon red">!</span>
+            </div>
+            <h2 id="overdue-count">--</h2>
+            <p>Past their due date</p>
+          </article>
+
+          <article class="stat-card blocked-card">
+            <div class="stat-top">
+              <span>Blocked</span>
+              <span class="stat-icon orange">Ⅱ</span>
+            </div>
+            <h2 id="blocked-count">--</h2>
+            <p>Need intervention</p>
+          </article>
+
+          <article class="stat-card today-card">
+            <div class="stat-top">
+              <span>Due today</span>
+              <span class="stat-icon blue">◷</span>
+            </div>
+            <h2 id="today-count">--</h2>
+            <p>Need attention today</p>
+          </article>
+
+        </section>
+
+        <!-- Attention section -->
+        <section class="attention-section">
+          <div class="section-heading">
+            <div>
+              <h2>Needs your attention</h2>
+              <p>Work that needs action first</p>
+            </div>
+            <span class="attention-indicator">● Live overview</span>
+          </div>
+
+          <div id="attention-list" class="attention-list"></div>
+        </section>
+
+        <!-- Work section -->
+        <section class="work-section">
+
+          <div class="work-heading">
+            <div>
+              <h2>All work</h2>
+              <p>Manage and track every deliverable</p>
+            </div>
+
+            <select id="view-mode" class="view-select">
+              <option value="normal">Normal view</option>
+              <option value="empty">Empty state</option>
+              <option value="overloaded">5x overloaded view</option>
+            </select>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-toolbar">
+
+            <div class="search-box">
+              <span>⌕</span>
+              <input type="search" id="search-input" placeholder="Search work, client or ID..." />
+            </div>
+
+            <select id="client-filter">
+              <option value="">All clients</option>
+            </select>
+
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="client_review">Client review</option>
+              <option value="blocked">Blocked</option>
+              <option value="done">Done</option>
+            </select>
+
+            <select id="priority-filter">
+              <option value="">All priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+
+            <select id="owner-filter">
+              <option value="">All owners</option>
+            </select>
+
+          </div>
+
+          <div class="table-info">
+            <span id="results-count">Showing all work</span>
+            <span>Sorted by urgency</span>
+          </div>
+
+          <div id="work-container" class="work-container">
+
+            <table class="work-table">
+              <thead>
+                <tr>
+                  <th>WORK ITEM</th>
+                  <th>CLIENT</th>
+                  <th>STATUS</th>
+                  <th>PRIORITY</th>
+                  <th>OWNER</th>
+                  <th>DUE DATE</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+
+          </div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No work found</h3>
+            <p>Try changing your search or filters.</p>
+            <button class="secondary-button" id="empty-reset">Clear filters</button>
+          </div>
+
+        </section>
+
+        <footer class="page-footer">
+          <span>Workspace · Production management</span>
+          <span>Designed for focused work.</span>
+        </footer>
+
+      </section>
+    </main>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
+
 </html>
